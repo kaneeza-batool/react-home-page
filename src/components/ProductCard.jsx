@@ -1,5 +1,7 @@
 import { Badge, Button, Card } from "react-bootstrap";
 
+const FREE_DELIVERY_THRESHOLD = 10000;
+
 const formatPrice = (price) =>
   new Intl.NumberFormat("en-PK", {
     style: "currency",
@@ -7,6 +9,7 @@ const formatPrice = (price) =>
     maximumFractionDigits: 0,
   }).format(price);
 
+// No product data lives here: everything comes in through props
 const ProductCard = ({ id, title, price, category, inStock, image, onAddToCart }) => {
   return (
     <Card className="product-card h-100 shadow-sm">
@@ -14,7 +17,7 @@ const ProductCard = ({ id, title, price, category, inStock, image, onAddToCart }
         <Card.Img variant="top" src={image} alt={title} loading="lazy" />
         {!inStock && (
           <Badge bg="secondary" className="product-card__badge">
-            Out of stock
+            Sold out
           </Badge>
         )}
       </div>
@@ -23,7 +26,13 @@ const ProductCard = ({ id, title, price, category, inStock, image, onAddToCart }
           {category}
         </small>
         <Card.Title className="fw-bold mt-1">{title}</Card.Title>
-        <p className="product-card__price mb-3">{formatPrice(price)}</p>
+        {price > FREE_DELIVERY_THRESHOLD && (
+          <span className="product-card__delivery">Free delivery</span>
+        )}
+        <p className="product-card__price mb-1">{formatPrice(price)}</p>
+        <p className={`small mb-3 ${inStock ? "text-success" : "text-danger"}`}>
+          {inStock ? "In stock" : "Sold out"}
+        </p>
         <Button
           type="button"
           variant={inStock ? "primary" : "outline-secondary"}

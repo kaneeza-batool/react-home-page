@@ -1,9 +1,11 @@
-import React from 'react'
-
-const Card = ({title, price, inStock}) => {
+// Wrapper component: takes a title and whatever JSX is placed between the tags (children)
+function Card({ title, children, className = "" }) {
   return (
-    <h3>{title}</h3>
-  )
+    <section className={`wrap-card ${className}`}>
+      {title && <h3 className="wrap-card__title">{title}</h3>}
+      <div>{children}</div>
+    </section>
+  );
 }
 
-export default Card
+export default Card;

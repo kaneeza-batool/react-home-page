@@ -85,6 +85,172 @@ section h2 {
   color: var(--brand);
 }
 
+.product-card__delivery {
+  align-self: flex-start;
+  margin-bottom: 0.25rem;
+  padding: 0.125rem 0.5rem;
+  border-radius: 999px;
+  background: #d1e7dd;
+  color: #0f5132;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.empty-state {
+  padding: 3rem 1rem;
+  border: 2px dashed #ced4da;
+  border-radius: 0.75rem;
+  text-align: center;
+  color: #6c757d;
+}
+
+/* Filter strip */
+.filter-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.filter-strip__btn {
+  padding: 0.375rem 1rem;
+  border: 1px solid #ced4da;
+  border-radius: 999px;
+  background: #fff;
+  text-transform: capitalize;
+}
+
+.filter-strip__btn.is-active {
+  border-color: var(--brand);
+  background: var(--brand);
+  color: #fff;
+}
+
+/* Children wrapper card + testimonials */
+.wrap-card {
+  padding: 1.5rem;
+  border: 1px solid #e9ecef;
+  border-radius: 0.75rem;
+  background: #fff;
+}
+
+.wrap-card__title {
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.testimonial__quote {
+  font-size: 1.05rem;
+  margin-bottom: 1rem;
+}
+
+.testimonial__name {
+  font-weight: 700;
+}
+
+/* Reusable Button */
+.ui-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border: 1px solid transparent;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ui-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ui-btn--primary { background: var(--brand); color: #fff; }
+.ui-btn--secondary { background: #fff; color: #212529; border-color: #ced4da; }
+.ui-btn--danger { background: #dc3545; color: #fff; }
+
+.ui-btn--sm { padding: 0.25rem 0.625rem; font-size: 0.8rem; }
+.ui-btn--md { padding: 0.5rem 1rem; font-size: 1rem; }
+.ui-btn--lg { padding: 0.75rem 1.5rem; font-size: 1.2rem; }
+
+.ui-btn__icon {
+  font-size: 1.1em;
+  line-height: 1;
+}
+
+.button-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 1rem;
+}
+
+.button-grid__cell {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 1rem;
+  border: 1px solid #e9ecef;
+  border-radius: 0.75rem;
+}
+
+/* Key experiment */
+.key-list {
+  list-style: none;
+  padding: 0;
+}
+
+.key-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.key-list input {
+  max-width: 12rem;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid #ced4da;
+  border-radius: 0.375rem;
+}
+
+/* Week 15 lab sections */
+.lab-card {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 2rem;
+  border: 1px solid #e9ecef;
+  border-radius: 0.75rem;
+  background: #fff;
+}
+
+.error {
+  margin: 0.25rem 0 0;
+  color: #dc3545;
+  font-size: 0.9rem;
+}
+
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+  color: #6c757d;
+  font-size: 0.9rem;
+}
+
+.steps .is-current {
+  color: var(--brand);
+  font-weight: 700;
+}
+
+.steps .is-done {
+  color: #198754;
+}
+
 /* Footer */
 footer .nav-link {
   padding: 0.25rem 0.75rem;
