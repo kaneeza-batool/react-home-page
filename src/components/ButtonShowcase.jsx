@@ -1,4 +1,3 @@
-import { Container } from "react-bootstrap";
 import Button from "./Button.jsx";
 
 const variations = [
@@ -18,19 +17,14 @@ function describe({ variant, size = "md", disabled, icon }) {
 
 function ButtonShowcase() {
   return (
-    <section id="buttons" className="py-5">
-      <Container>
-        <h2 className="fw-bold mb-4">Reusable Button</h2>
-        <div className="button-grid">
+    <div className="button-grid">
           {variations.map(({ id, ...props }) => (
             <div key={id} className="button-grid__cell">
               <Button {...props} onClick={() => console.log("Clicked", props.label)} />
               <code>{describe(props)}</code>
             </div>
           ))}
-        </div>
-      </Container>
-    </section>
+    </div>
   );
 }
 

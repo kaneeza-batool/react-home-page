@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Col, Container, Row } from "react-bootstrap";
+import { Col, Row } from "react-bootstrap";
 
 const startItems = [
   { id: 1, name: "Apples" },
@@ -17,9 +17,7 @@ function KeyExperiment() {
   }
 
   return (
-    <section id="key-experiment" className="py-5">
-      <Container>
-        <h2 className="fw-bold mb-2">Key experiment</h2>
+    <div>
         <p className="text-secondary">
           Type a note in the second row of both lists, then press “Prepend item”.
         </p>
@@ -54,8 +52,7 @@ function KeyExperiment() {
             </ul>
           </Col>
         </Row>
-      </Container>
-    </section>
+    </div>
   );
 }
 
